@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3">Tugas 3 - Studi Kasus Knapsack dengan Algoritma Genetika</h2>
+    <p>Masalah Knapsack diselesaikan menggunakan algoritma genetika dengan representasi kromosom biner.</p>
+
+    <form method="POST" class="mb-4">
+        <div class="row">
+            <div class="col-md-3">
+                <label>Ukuran Populasi</label>
+                <input type="number" name="pop_size" class="form-control" value="8" required>
+            </div>
+            <div class="col-md-3">
+                <label>Jumlah Generasi</label>
+                <input type="number" name="generations" class="form-control" value="8" required>
+            </div>
+            <div class="col-md-3">
+                <label>Crossover Rate</label>
+                <input type="number" name="crossover_rate" step="0.1" class="form-control" value="0.8" required>
+            </div>
+            <div class="col-md-3">
+                <label>Mutation Rate</label>
+                <input type="number" name="mutation_rate" step="0.1" class="form-control" value="0.1" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Jalankan Algoritma</button>
+    </form>
+
+    {% if result %}
+    <div class="card bg-dark text-light p-3">
+        <pre>{{ result|safe }}</pre>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

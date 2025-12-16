@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tugas 2: Studi Kasus Fuzzy Metode Sugeno</h1>
+
+<h2>Soal Studi Kasus</h2>
+<p>
+Sebuah sistem ingin menentukan <b>tingkat bonus karyawan</b> berdasarkan dua variabel input:
+<ol>
+  <li><b>Kinerja (x)</b> dengan rentang 0 – 10</li>
+  <li><b>Kedisiplinan (y)</b> dengan rentang 0 – 10</li>
+</ol>
+Nilai output berupa <b>Bonus (%)</b> yang akan diberikan.
+</p>
+
+<p>Aturan fuzzy ditetapkan sebagai berikut:</p>
+<ul>
+  <li>R1: Jika Kinerja <i>rendah</i> dan Kedisiplinan <i>rendah</i>, maka Bonus = 5%</li>
+  <li>R2: Jika Kinerja <i>sedang</i> dan Kedisiplinan <i>sedang</i>, maka Bonus = 10%</li>
+  <li>R3: Jika Kinerja <i>tinggi</i> dan Kedisiplinan <i>tinggi</i>, maka Bonus = 20%</li>
+</ul>
+
+<p>
+Misalkan terdapat seorang karyawan dengan nilai:
+<ul>
+  <li>Kinerja = 7</li>
+  <li>Kedisiplinan = 8</li>
+</ul>
+Tentukan bonus yang akan diterima menggunakan metode <b>Fuzzy Sugeno</b>.
+</p>
+
+<hr>
+
+<h2>Langkah-langkah Penyelesaian</h2>
+
+<ol>
+  <li>
+    <b>1. Fuzzifikasi</b><br>
+    Definisikan derajat keanggotaan setiap variabel:
+    <pre>
+Kinerja:
+  - Rendah: μRendah(x) = max(0, (5 - x)/5)
+  - Sedang: μSedang(x) = 1 - |x - 5|/2.5
+  - Tinggi: μTinggi(x) = max(0, (x - 5)/5)
+
+Kedisiplinan:
+  - Rendah: μRendah(y) = max(0, (5 - y)/5)
+  - Sedang: μSedang(y) = 1 - |y - 5|/2.5
+  - Tinggi: μTinggi(y) = max(0, (y - 5)/5)
+    </pre>
+  </li>
+
+  <li>
+    <b>2. Menentukan Nilai Keanggotaan</b><br>
+    Untuk Kinerja = 7:
+    <ul>
+      <li>μRendah(7) = 0</li>
+      <li>μSedang(7) = 1 - |7 - 5| / 2.5 = 0.2</li>
+      <li>μTinggi(7) = (7 - 5) / 5 = 0.4</li>
+    </ul>
+
+    Untuk Kedisiplinan = 8:
+    <ul>
+      <li>μRendah(8) = 0</li>
+      <li>μSedang(8) = 1 - |8 - 5| / 2.5 = 0.2</li>
+      <li>μTinggi(8) = (8 - 5) / 5 = 0.6</li>
+    </ul>
+  </li>
+
+  <li>
+    <b>3. Inferensi (Aturan Sugeno)</b><br>
+    Hitung nilai firing strength (α) untuk setiap aturan:
+    <ul>
+      <li>R1: α1 = min(μRendah(x), μRendah(y)) = min(0, 0) = 0</li>
+      <li>R2: α2 = min(μSedang(x), μSedang(y)) = min(0.2, 0.2) = 0.2</li>
+      <li>R3: α3 = min(μTinggi(x), μTinggi(y)) = min(0.4, 0.6) = 0.4</li>
+    </ul>
+
+    Nilai konsekuen (z) masing-masing aturan:
+    <ul>
+      <li>z1 = 5</li>
+      <li>z2 = 10</li>
+      <li>z3 = 20</li>
+    </ul>
+  </li>
+
+  <li>
+    <b>4. Defuzzifikasi (Metode Sugeno)</b><br>
+    Gunakan rumus rata-rata tertimbang:
+    <pre>
+z = (α1·z1 + α2·z2 + α3·z3) / (α1 + α2 + α3)
+z = (0·5 + 0.2·10 + 0.4·20) / (0 + 0.2 + 0.4)
+z = (0 + 2 + 8) / 0.6 = 16.67
+    </pre>
+  </li>
+</ol>
+
+<hr>
+
+<h2>Hasil Akhir</h2>
+<p>
+Jadi, berdasarkan perhitungan menggunakan metode <b>Fuzzy Sugeno</b>,
+karyawan dengan nilai Kinerja = 7 dan Kedisiplinan = 8 akan memperoleh bonus sebesar:
+</p>
+
+<h3 style="color:green;">Bonus = 16.67%</h3>
+
+{% endblock %}
